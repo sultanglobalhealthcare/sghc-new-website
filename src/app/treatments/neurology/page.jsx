@@ -53,7 +53,7 @@ const procedureSchema = {
   '@type': 'MedicalProcedure',
   '@id': 'https://www.sultanghc.com/treatments/neurology#procedure',
   name: 'Neurology Treatment',
-  description: 'Neurological care for stroke, epilepsy, Parkinson's disease, multiple sclerosis, and other neurological conditions at internationally accredited hospitals.',
+  description: 'Neurological care for stroke, epilepsy, Parkinson\'s disease, multiple sclerosis, and other neurological conditions at internationally accredited hospitals.',
   url: 'https://www.sultanghc.com/treatments/neurology',
   procedureType: 'Surgical',
   followup: 'Post-treatment follow-up coordinated by Sultan GHC case managers.',
