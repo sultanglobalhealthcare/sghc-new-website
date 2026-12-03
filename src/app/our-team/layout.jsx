@@ -1,3 +1,34 @@
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.sultanghc.com' },
+    { '@type': 'ListItem', position: 2, name: 'Our Team', item: 'https://www.sultanghc.com/our-team' },
+  ],
+}
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': 'https://www.sultanghc.com/#person-nasar-sultan',
+  name: 'Dr. Nasar A. Sultan',
+  honorificPrefix: 'Dr.',
+  honorificSuffix: 'MD',
+  jobTitle: 'Founder & Medical Director',
+  worksFor: {
+    '@type': 'MedicalOrganization',
+    name: 'Sultan Global Health Care',
+    url: 'https://www.sultanghc.com',
+  },
+  url: 'https://www.sultanghc.com/our-team',
+  image: 'https://www.sultanghc.com/team/Dr Nasar.png',
+  description:
+    'Dr. Nasar A. Sultan, MD is the Founder and Medical Director of Sultan Global Health Care, a U.S.-based medical tourism concierge connecting American patients with JCI-accredited hospitals in India and Türkiye.',
+  knowsAbout: ['Medical tourism', 'Healthcare facilitation', 'International patient care', 'Clinical research'],
+  alumniOf: { '@type': 'EducationalOrganization', name: 'U.S. Medical Institution' },
+  nationality: 'US',
+}
+
 export const metadata = {
   title: 'Our Medical Team | Specialist Doctors, Physiotherapists & Wellness Experts',
   description:
@@ -43,5 +74,11 @@ export const metadata = {
 }
 
 export default function OurTeamLayout({ children }) {
-  return children
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
+      {children}
+    </>
+  )
 }

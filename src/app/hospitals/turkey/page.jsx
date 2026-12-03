@@ -41,6 +41,20 @@ const breadcrumbSchema = {
   ],
 }
 
+const hospitalListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'JCI-Accredited Partner Hospitals in Türkiye — Sultan GHC',
+  description: 'Sultan GHC\'s network of JCI-accredited partner hospitals in Türkiye for U.S. medical tourists.',
+  url: 'https://www.sultanghc.com/hospitals/turkey',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, item: { '@type': 'Hospital', name: 'Acibadem Healthcare Group', address: { '@type': 'PostalAddress', addressLocality: 'Istanbul', addressCountry: 'TR' } } },
+    { '@type': 'ListItem', position: 2, item: { '@type': 'Hospital', name: 'Memorial Healthcare Group', address: { '@type': 'PostalAddress', addressLocality: 'Istanbul', addressCountry: 'TR' } } },
+    { '@type': 'ListItem', position: 3, item: { '@type': 'Hospital', name: 'Medipol University Hospital', address: { '@type': 'PostalAddress', addressLocality: 'Istanbul', addressCountry: 'TR' } } },
+    { '@type': 'ListItem', position: 4, item: { '@type': 'Hospital', name: 'Bayindir Hospital', address: { '@type': 'PostalAddress', addressLocality: 'Ankara', addressCountry: 'TR' } } },
+  ],
+}
+
 const HOSPITALS = [
   {
     name: 'Acibadem Healthcare Group',
@@ -115,6 +129,7 @@ export default function HospitalsTurkeyPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(hospitalListSchema) }} />
 
       {/* ── Hero ── */}
       <section className="bg-[#EEF4FF] border-b border-[#d9e6ff] pt-24 pb-16 sm:pt-28 sm:pb-20">

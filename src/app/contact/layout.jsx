@@ -1,3 +1,12 @@
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.sultanghc.com' },
+    { '@type': 'ListItem', position: 2, name: 'Contact', item: 'https://www.sultanghc.com/contact' },
+  ],
+}
+
 export const metadata = {
   title: 'Contact Sultan GHC | Speak to a Patient Care Coordinator',
   description:
@@ -15,5 +24,10 @@ export const metadata = {
 }
 
 export default function ContactLayout({ children }) {
-  return children
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      {children}
+    </>
+  )
 }

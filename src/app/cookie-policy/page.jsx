@@ -1,6 +1,15 @@
 import Link from 'next/link'
 import { ChevronRight, Cookie, Phone, Mail } from 'lucide-react'
 
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.sultanghc.com' },
+    { '@type': 'ListItem', position: 2, name: 'Cookie Policy', item: 'https://www.sultanghc.com/cookie-policy' },
+  ],
+}
+
 export const metadata = {
   title: 'Cookie Policy | Sultan GHC — Sultan Global Health Care',
   description:
@@ -68,6 +77,8 @@ const COOKIE_TYPES = [
 
 export default function CookiePolicyPage() {
   return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
     <>
       {/* Hero */}
       <section className="bg-[#EEF4FF] border-b border-[#d9e6ff]">
@@ -325,6 +336,7 @@ export default function CookiePolicyPage() {
 
         </div>
       </section>
+    </>
     </>
   )
 }

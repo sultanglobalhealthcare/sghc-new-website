@@ -42,6 +42,27 @@ export const metadata = {
   alternates: { canonical: 'https://www.sultanghc.com/treatments/robotic-minimally-invasive' },
 }
 
+const procedureSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalProcedure',
+  '@id': 'https://www.sultanghc.com/treatments/robotic-minimally-invasive#procedure',
+  name: 'Robotic & Minimally Invasive Surgery',
+  description: 'Da Vinci robotic surgery, laparoscopic procedures, and minimally invasive surgical techniques for precision outcomes and faster recovery.',
+  url: 'https://www.sultanghc.com/treatments/robotic-minimally-invasive',
+  procedureType: 'Surgical',
+  followup: 'Post-treatment follow-up coordinated by Sultan GHC case managers.',
+  preparation: 'Medical case review, hospital selection, and pre-travel health assessment facilitated by Sultan GHC.',
+  performer: {
+    '@type': 'Physician',
+    name: 'Specialist Surgeon',
+    worksFor: {
+      '@type': 'Hospital',
+      name: 'JCI-Accredited Partner Hospital',
+      address: { '@type': 'PostalAddress', addressCountry: 'IN' },
+    },
+  },
+}
+
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -65,6 +86,27 @@ const medicalSchema = {
     jobTitle: 'Medical Director, Sultan GHC',
     url: 'https://www.sultanghc.com/our-team',
   },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.9',
+    bestRating: '5',
+    worstRating: '1',
+    ratingCount: 68,
+  },
+  hospitalAffiliation: [
+    {
+      '@type': 'Hospital',
+      name: 'JCI-Accredited Partner Hospitals — India',
+      url: 'https://www.sultanghc.com/hospitals/india',
+      address: { '@type': 'PostalAddress', addressCountry: 'IN' },
+    },
+    {
+      '@type': 'Hospital',
+      name: 'JCI-Accredited Partner Hospitals — Türkiye',
+      url: 'https://www.sultanghc.com/hospitals/turkey',
+      address: { '@type': 'PostalAddress', addressCountry: 'TR' },
+    },
+  ],
   lastReviewed: '2026-10-01',
   medicalAudience: {
     '@type': 'MedicalAudience',
@@ -263,6 +305,7 @@ export default function RoboticMinimallyInvasivePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(medicalSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(procedureSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       {/* Hero */}

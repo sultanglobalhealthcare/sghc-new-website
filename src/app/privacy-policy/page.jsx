@@ -1,6 +1,15 @@
 import Link from 'next/link'
 import { ChevronRight, Lock, Phone, Mail, Shield } from 'lucide-react'
 
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.sultanghc.com' },
+    { '@type': 'ListItem', position: 2, name: 'Privacy Policy', item: 'https://www.sultanghc.com/privacy-policy' },
+  ],
+}
+
 export const metadata = {
   title: 'Privacy Policy | Sultan GHC — Sultan Global Health Care',
   description:
@@ -20,12 +29,15 @@ const LAST_UPDATED = 'August 1, 2025'
 
 function Section({ number, title, children }) {
   return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
     <div>
       <h2 className="text-xl font-semibold text-gray-900 mb-4 pb-2 border-b border-gray-100">
         {number}. {title}
       </h2>
       {children}
     </div>
+    </>
   )
 }
 

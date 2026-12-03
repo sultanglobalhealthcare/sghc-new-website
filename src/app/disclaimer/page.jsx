@@ -1,6 +1,15 @@
 import Link from 'next/link'
 import { ChevronRight, AlertTriangle, Shield, Phone, Mail } from 'lucide-react'
 
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.sultanghc.com' },
+    { '@type': 'ListItem', position: 2, name: 'Disclaimer', item: 'https://www.sultanghc.com/disclaimer' },
+  ],
+}
+
 export const metadata = {
   title: 'Disclaimer | Sultan GHC — Sultan Global Health Care',
   description:
@@ -20,6 +29,8 @@ const LAST_UPDATED = 'August 1, 2025'
 
 export default function DisclaimerPage() {
   return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
     <>
       {/* Hero */}
       <section className="bg-[#EEF4FF] border-b border-[#d9e6ff]">
@@ -315,6 +326,7 @@ export default function DisclaimerPage() {
 
         </div>
       </section>
+    </>
     </>
   )
 }

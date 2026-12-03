@@ -41,6 +41,21 @@ const breadcrumbSchema = {
   ],
 }
 
+const hospitalListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'JCI-Accredited Partner Hospitals in India — Sultan GHC',
+  description: 'Sultan GHC\'s network of JCI and NABH-accredited partner hospitals in India for U.S. medical tourists.',
+  url: 'https://www.sultanghc.com/hospitals/india',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, item: { '@type': 'Hospital', name: 'Medanta — The Medicity', address: { '@type': 'PostalAddress', addressLocality: 'Gurugram', addressCountry: 'IN' } } },
+    { '@type': 'ListItem', position: 2, item: { '@type': 'Hospital', name: 'Fortis Memorial Research Institute', address: { '@type': 'PostalAddress', addressLocality: 'Gurugram', addressCountry: 'IN' } } },
+    { '@type': 'ListItem', position: 3, item: { '@type': 'Hospital', name: 'Apollo Hospitals', address: { '@type': 'PostalAddress', addressLocality: 'Chennai', addressCountry: 'IN' } } },
+    { '@type': 'ListItem', position: 4, item: { '@type': 'Hospital', name: 'Rela Institute', address: { '@type': 'PostalAddress', addressLocality: 'Chennai', addressCountry: 'IN' } } },
+    { '@type': 'ListItem', position: 5, item: { '@type': 'Hospital', name: 'Manipal Hospitals', address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' } } },
+  ],
+}
+
 const CITIES = ['All', 'Delhi NCR', 'Chennai', 'Mumbai', 'Bengaluru', 'Hyderabad']
 
 const HOSPITALS = [
@@ -246,6 +261,7 @@ export default function HospitalsIndiaPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(hospitalListSchema) }} />
 
       {/* ── Hero ── */}
       <section className="bg-[#EEF4FF] border-b border-[#d9e6ff] pt-24 pb-16 sm:pt-28 sm:pb-20">

@@ -1,3 +1,12 @@
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.sultanghc.com' },
+    { '@type': 'ListItem', position: 2, name: 'Enquiry', item: 'https://www.sultanghc.com/enquiry' },
+  ],
+}
+
 export const metadata = {
   title: 'Request Your Free First Medical Opinion | Contact Sultan GHC',
   description:
@@ -47,5 +56,10 @@ export const metadata = {
 }
 
 export default function EnquiryLayout({ children }) {
-  return children
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      {children}
+    </>
+  )
 }

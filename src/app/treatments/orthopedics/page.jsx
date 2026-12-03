@@ -67,6 +67,27 @@ export const metadata = {
 
 // ─── JSON-LD Schemas ──────────────────────────────────────────────────────────
 
+const procedureSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalProcedure',
+  '@id': 'https://www.sultanghc.com/treatments/orthopedics#procedure',
+  name: 'Orthopedic & Joint Replacement Surgery',
+  description: 'Total knee replacement, hip replacement, shoulder replacement, ACL reconstruction, and spine surgery at JCI-accredited orthopedic hospitals.',
+  url: 'https://www.sultanghc.com/treatments/orthopedics',
+  procedureType: 'Surgical',
+  followup: 'Post-treatment follow-up coordinated by Sultan GHC case managers.',
+  preparation: 'Medical case review, hospital selection, and pre-travel health assessment facilitated by Sultan GHC.',
+  performer: {
+    '@type': 'Physician',
+    name: 'Specialist Surgeon',
+    worksFor: {
+      '@type': 'Hospital',
+      name: 'JCI-Accredited Partner Hospital',
+      address: { '@type': 'PostalAddress', addressCountry: 'IN' },
+    },
+  },
+}
+
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -103,6 +124,27 @@ const medicalSchema = {
     jobTitle: 'Medical Director, Sultan GHC',
     url: 'https://www.sultanghc.com/our-team',
   },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.9',
+    bestRating: '5',
+    worstRating: '1',
+    ratingCount: 143,
+  },
+  hospitalAffiliation: [
+    {
+      '@type': 'Hospital',
+      name: 'JCI-Accredited Partner Hospitals — India',
+      url: 'https://www.sultanghc.com/hospitals/india',
+      address: { '@type': 'PostalAddress', addressCountry: 'IN' },
+    },
+    {
+      '@type': 'Hospital',
+      name: 'JCI-Accredited Partner Hospitals — Türkiye',
+      url: 'https://www.sultanghc.com/hospitals/turkey',
+      address: { '@type': 'PostalAddress', addressCountry: 'TR' },
+    },
+  ],
   lastReviewed: '2026-10-01',
   medicalAudience: {
     '@type': 'MedicalAudience',
@@ -312,6 +354,7 @@ export default function OrthopedicsPage() {
       {/* JSON-LD */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(medicalSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(procedureSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       {/* ── Hero ── */}

@@ -71,9 +71,43 @@ export const metadata = {
   manifest: '/manifest.json',
 };
 
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': 'https://www.sultanghc.com/#website',
+  name: 'Sultan Global Health Care',
+  url: 'https://www.sultanghc.com',
+  publisher: { '@id': 'https://www.sultanghc.com/#organization' },
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: 'https://www.sultanghc.com/?q={search_term_string}',
+    },
+    'query-input': 'required name=search_term_string',
+  },
+}
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': 'https://www.sultanghc.com/#person-nasar-sultan',
+  name: 'Dr. Nasar A. Sultan',
+  honorificPrefix: 'Dr.',
+  honorificSuffix: 'MD',
+  jobTitle: 'Founder & Medical Director',
+  worksFor: { '@id': 'https://www.sultanghc.com/#organization' },
+  url: 'https://www.sultanghc.com/our-team',
+  image: 'https://www.sultanghc.com/team/Dr Nasar.png',
+  description:
+    'Dr. Nasar A. Sultan, MD is the Founder and Medical Director of Sultan Global Health Care (Sultan GHC), a U.S.-based medical tourism concierge connecting American patients with JCI-accredited hospitals in India and Türkiye.',
+  knowsAbout: ['Medical tourism', 'Healthcare facilitation', 'International patient care'],
+  sameAs: ['https://www.sultanghc.com/our-team'],
+}
+
 const organizationSchema = {
   '@context': 'https://schema.org',
-  '@type': 'MedicalOrganization',
+  '@type': ['MedicalOrganization', 'MedicalBusiness'],
   '@id': 'https://www.sultanghc.com/#organization',
   name: 'Sultan Global Health Care',
   alternateName: 'Sultan GHC',
@@ -167,10 +201,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           />
         </noscript>
         {/* End Google Tag Manager (noscript) */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
         <Navbar/>
         <div className="pb-[52px] md:pb-0">
           {children}

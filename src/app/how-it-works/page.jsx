@@ -20,6 +20,15 @@ import {
 
 // ─── SEO Metadata ─────────────────────────────────────────────────────────────
 
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.sultanghc.com' },
+    { '@type': 'ListItem', position: 2, name: 'How It Works', item: 'https://www.sultanghc.com/how-it-works' },
+  ],
+}
+
 export const metadata = {
   title: 'How It Works | Sultan GHC — Your Step-by-Step Medical Tourism Journey',
   description:
@@ -292,6 +301,8 @@ function StepSection({ step, index }) {
   const isEven = index % 2 === 1
 
   return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
     <section
       id={step.number}
       aria-labelledby={`step-heading-${step.number}`}
@@ -372,6 +383,7 @@ function StepSection({ step, index }) {
         </div>
       </div>
     </section>
+    </>
   )
 }
 
