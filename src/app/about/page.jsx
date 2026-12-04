@@ -168,11 +168,17 @@ export default function AboutPage() {
       {/* ── Hero ── */}
       <section className="bg-[#EEF4FF] border-b border-[#d9e6ff]">
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-14 sm:py-20">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[12px] text-gray-400 mb-8">
-            <Link href="/" className="hover:text-primary transition-colors">Home</Link>
-            <ChevronRight size={12} />
-            <span className="text-primary font-medium">About Us</span>
-          </nav>
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[12px] text-gray-400">
+              <Link href="/" className="hover:text-primary transition-colors">Home</Link>
+              <ChevronRight size={12} />
+              <span className="text-primary font-medium">About Us</span>
+            </nav>
+            <time dateTime="2026-10-18" className="text-[11px] text-gray-400 flex items-center gap-1.5">
+              <Shield size={11} className="text-primary" aria-hidden="true" />
+              Last updated: October 2026
+            </time>
+          </div>
 
           <div className="flex flex-col lg:flex-row gap-14 items-center">
             <div className="flex-1">
