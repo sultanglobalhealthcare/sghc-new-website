@@ -6,16 +6,6 @@ export const metadata = {
   title: 'Partner Hospitals in India | JCI & NABH Accredited | Sultan GHC',
   description:
     'Sultan GHC\'s network of JCI and NABH-accredited partner hospitals in India — Delhi, Mumbai, Chennai, Bengaluru, and Hyderabad. Verified specialist centers for U.S. medical tourists.',
-  keywords: [
-    'JCI accredited hospitals India',
-    'best hospitals India medical tourism',
-    'partner hospitals Sultan GHC India',
-    'Apollo Fortis Medanta Manipal hospitals',
-    'hospitals for international patients India',
-    'NABH accredited hospitals India',
-    'Rela Institute Chennai',
-    'top hospitals Delhi Mumbai Chennai',
-  ],
   openGraph: {
     title: 'Partner Hospitals in India | Sultan GHC',
     description: 'JCI and NABH-accredited hospitals across Delhi, Mumbai, Chennai, Bengaluru & Hyderabad — vetted for U.S. medical tourists by Sultan GHC.',
@@ -47,6 +37,8 @@ const hospitalListSchema = {
   name: 'JCI-Accredited Partner Hospitals in India — Sultan GHC',
   description: 'Sultan GHC\'s network of JCI and NABH-accredited partner hospitals in India for U.S. medical tourists.',
   url: 'https://www.sultanghc.com/hospitals/india',
+  datePublished: '2024-03-01',
+  dateModified: '2026-10-18',
   itemListElement: [
     { '@type': 'ListItem', position: 1, item: { '@type': 'Hospital', name: 'Medanta — The Medicity', address: { '@type': 'PostalAddress', addressLocality: 'Gurugram', addressCountry: 'IN' } } },
     { '@type': 'ListItem', position: 2, item: { '@type': 'Hospital', name: 'Fortis Memorial Research Institute', address: { '@type': 'PostalAddress', addressLocality: 'Gurugram', addressCountry: 'IN' } } },

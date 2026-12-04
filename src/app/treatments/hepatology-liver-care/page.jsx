@@ -119,6 +119,8 @@ const medicalSchema = {
       address: { '@type': 'PostalAddress', addressCountry: 'TR' },
     },
   ],
+  datePublished: '2024-05-01',
+  dateModified: '2026-10-01',
   lastReviewed: '2026-10-01',
   medicalAudience: {
     '@type': 'MedicalAudience',

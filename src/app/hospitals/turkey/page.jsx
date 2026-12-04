@@ -6,16 +6,6 @@ export const metadata = {
   title: 'Partner Hospitals in Türkiye | JCI Accredited Istanbul | Sultan GHC',
   description:
     'Sultan GHC\'s network of JCI-accredited partner hospitals in Türkiye — Acibadem, Memorial, Medicana, Liv Hospital and more in Istanbul. Verified centers for U.S. medical tourists.',
-  keywords: [
-    'JCI accredited hospitals Turkey Istanbul',
-    'best hospitals Turkey medical tourism',
-    'Acibadem Memorial Medicana hospitals',
-    'partner hospitals Sultan GHC Türkiye',
-    'hospitals for international patients Turkey',
-    'Istanbul hospital medical tourism Americans',
-    'Turkey hair transplant hospital',
-    'Liv Hospital Istanbul',
-  ],
   openGraph: {
     title: 'Partner Hospitals in Türkiye | Sultan GHC',
     description: 'JCI-accredited hospitals in Istanbul — Acibadem, Memorial, Medicana, Liv Hospital and more — vetted for U.S. medical tourists by Sultan GHC.',
@@ -47,6 +37,8 @@ const hospitalListSchema = {
   name: 'JCI-Accredited Partner Hospitals in Türkiye — Sultan GHC',
   description: 'Sultan GHC\'s network of JCI-accredited partner hospitals in Türkiye for U.S. medical tourists.',
   url: 'https://www.sultanghc.com/hospitals/turkey',
+  datePublished: '2024-03-01',
+  dateModified: '2026-08-25',
   itemListElement: [
     { '@type': 'ListItem', position: 1, item: { '@type': 'Hospital', name: 'Acibadem Healthcare Group', address: { '@type': 'PostalAddress', addressLocality: 'Istanbul', addressCountry: 'TR' } } },
     { '@type': 'ListItem', position: 2, item: { '@type': 'Hospital', name: 'Memorial Healthcare Group', address: { '@type': 'PostalAddress', addressLocality: 'Istanbul', addressCountry: 'TR' } } },

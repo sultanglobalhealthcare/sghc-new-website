@@ -74,6 +74,8 @@ const serviceSchema = {
   name: 'International Patient Services',
   description: 'Sultan GHC provides comprehensive international patient services for Americans seeking medical treatment in India and Türkiye.',
   url: 'https://www.sultanghc.com/international-patient-services',
+  datePublished: '2024-06-01',
+  dateModified: '2026-10-18',
   provider: {
     '@type': 'Organization',
     name: 'Sultan Global Health Care',

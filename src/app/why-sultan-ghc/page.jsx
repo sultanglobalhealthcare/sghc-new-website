@@ -282,6 +282,8 @@ const pageSchema = {
   description:
     'Why U.S. patients trust Sultan GHC for medical tourism in India and Türkiye — dedicated case management, JCI-accredited hospitals, 60–80% cost savings, and end-to-end patient support.',
   url: 'https://www.sultanghc.com/why-sultan-ghc',
+  datePublished: '2024-03-01',
+  dateModified: '2026-10-01',
   breadcrumb: {
     '@type': 'BreadcrumbList',
     itemListElement: [
