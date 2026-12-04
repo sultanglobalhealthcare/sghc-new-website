@@ -74,6 +74,8 @@ export default function sitemap() {
     page('/visa-guide/india',                       '2026-12-04', 0.75),
     page('/visa-guide/turkey',                      '2026-12-04', 0.75),
 
+    page('/testimonials', '2026-12-04', 0.80, 'monthly'),
+
     // ── 4. LEGAL PAGES ────────────────────────────────────────────────────────
     page('/privacy-policy', '2026-08-14', 0.30, 'yearly'),
     page('/terms',          '2026-08-14', 0.30, 'yearly'),
