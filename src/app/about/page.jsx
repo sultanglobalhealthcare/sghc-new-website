@@ -13,6 +13,10 @@ import {
   Lightbulb,
   Star,
   ImageIcon,
+  Award,
+  ExternalLink,
+  ChevronDown,
+  BadgeCheck,
 } from 'lucide-react'
 
 // ─── SEO Metadata ─────────────────────────────────────────────────────────────
@@ -21,18 +25,6 @@ export const metadata = {
   title: 'About Sultan GHC | U.S.-Based Global Healthcare Concierge | India & Türkiye',
   description:
     'Sultan Global Health Care (Sultan GHC) is a U.S.-based medical tourism and healthcare concierge company connecting American patients with internationally accredited hospitals in India and Türkiye. Learn about our mission, story, and the team behind your care.',
-  keywords: [
-    'about Sultan GHC',
-    'Sultan Global Health Care',
-    'medical tourism company USA',
-    'healthcare concierge United States',
-    'medical facilitator India Türkiye',
-    'Dr Nasar Sultan',
-    'Sultan GHC mission',
-    'global healthcare concierge',
-    'medical tourism facilitator Americans',
-    'affordable healthcare abroad USA',
-  ],
   openGraph: {
     title: 'About Sultan GHC — U.S.-Based Global Healthcare Concierge',
     description:
@@ -70,6 +62,7 @@ const orgSchema = {
   logo: 'https://www.sultanghc.com/sghc-new-logo.png',
   description:
     'Sultan GHC is a U.S.-based medical tourism and global healthcare concierge company connecting American patients with internationally accredited hospitals and specialist doctors in India and Türkiye.',
+  foundingDate: '2020',
   foundingLocation: { '@type': 'Place', name: 'United States' },
   areaServed: 'United States',
   contactPoint: {
@@ -79,6 +72,56 @@ const orgSchema = {
     email: 'info@sultanghc.com',
     availableLanguage: 'English',
   },
+}
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  '@id': 'https://www.sultanghc.com/about',
+  url: 'https://www.sultanghc.com/about',
+  name: 'About Sultan GHC — U.S.-Based Global Healthcare Concierge',
+  description: 'Learn about Sultan GHC, our founder Dr. Nasar A. Sultan MD, our mission, our hospital accreditation standards, and how we are compensated.',
+  datePublished: '2024-03-01',
+  dateModified: '2026-10-18',
+  author: {
+    '@type': 'Person',
+    '@id': 'https://www.sultanghc.com/#person-nasar-sultan',
+    name: 'Dr. Nasar A. Sultan',
+    honorificSuffix: 'MD',
+  },
+  publisher: { '@id': 'https://www.sultanghc.com/#organization' },
+}
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Is Sultan GHC a hospital or a healthcare provider?',
+      acceptedAnswer: { '@type': 'Answer', text: 'No. Sultan GHC is a healthcare facilitation and concierge company. We are not a hospital, clinic, or medical provider. We coordinate and manage your medical journey — from evaluating your case and identifying the right specialist to arranging travel, accommodation, and post-treatment follow-up. All medical decisions are made by the licensed physicians at our partner hospitals.' },
+    },
+    {
+      '@type': 'Question',
+      name: 'Is Sultan GHC based in the United States?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Yes. Sultan GHC is a United States-based company operating from Pennsylvania. Our founder Dr. Nasar A. Sultan, MD is U.S.-based, and we are reachable by U.S. phone number (+1-610-787-0713), WhatsApp, and email.' },
+    },
+    {
+      '@type': 'Question',
+      name: 'How does Sultan GHC select which hospitals to recommend?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Our hospital partners are selected based on active JCI accreditation, a documented track record with international patients, and demonstrated competency in the specific treatment category. You can verify any hospital\'s JCI accreditation independently via the JCI Gold Seal directory at jointcommissioninternational.org.' },
+    },
+    {
+      '@type': 'Question',
+      name: 'What does it cost to work with Sultan GHC?',
+      acceptedAnswer: { '@type': 'Answer', text: 'There is no fee for your initial consultation, medical case evaluation, or cost estimate. Sultan GHC receives a facilitation fee from partner hospitals upon confirmed treatment — factored into the quote we share with you and not an additional charge to the patient. You are under no obligation to proceed at any stage.' },
+    },
+    {
+      '@type': 'Question',
+      name: 'What happens if something goes wrong during my treatment abroad?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Your dedicated Case Manager remains available throughout your treatment. Our partner hospitals have established protocols for complications, and Sultan GHC coordinates any necessary escalation. Post-treatment, we facilitate follow-up care coordination with physicians near your home in the United States.' },
+    },
+  ],
 }
 
 // ─── Image Placeholder ────────────────────────────────────────────────────────
@@ -119,6 +162,8 @@ export default function AboutPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       {/* ── Hero ── */}
       <section className="bg-[#EEF4FF] border-b border-[#d9e6ff]">
@@ -252,6 +297,105 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* ── Meet Our Founder ── */}
+      <section className="bg-[#F5F7FA] border-y border-gray-100">
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-20">
+          <div className="flex flex-col lg:flex-row gap-14 items-start">
+            <div className="flex-shrink-0 w-full lg:w-72">
+              <div className="rounded-2xl overflow-hidden shadow-lg aspect-[3/4] relative">
+                <Image
+                  src="/team/Dr Nasar.png"
+                  alt="Dr. Nasar A. Sultan, MD — Founder and Medical Director of Sultan GHC"
+                  fill
+                  className="object-cover object-top"
+                  sizes="(max-width: 1024px) 100vw, 288px"
+                />
+              </div>
+              <div className="mt-4 p-4 bg-white rounded-xl border border-gray-200 shadow-sm">
+                <p className="text-xs font-semibold text-primary uppercase tracking-widest mb-1">Credentials</p>
+                <p className="text-sm font-bold text-gray-900 mb-0.5">Dr. Nasar A. Sultan, MD</p>
+                <p className="text-xs text-gray-500 mb-3">Founder & Medical Director</p>
+                <div className="space-y-1.5">
+                  {[
+                    'Medical Doctor (MD)',
+                    'U.S.-based physician',
+                    'Healthcare facilitator & patient advocate',
+                    'International patient care specialist',
+                    'Founded Sultan GHC in 2020',
+                  ].map((c) => (
+                    <div key={c} className="flex items-start gap-2">
+                      <BadgeCheck size={12} className="text-primary shrink-0 mt-0.5" />
+                      <span className="text-xs text-gray-600">{c}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex-1">
+              <span className="inline-block text-[11px] font-semibold text-primary uppercase tracking-widest bg-primary/10 px-3 py-1.5 rounded-full mb-4">
+                Meet Our Founder
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-semibold text-gray-900 mb-5 leading-snug">
+                Dr. Nasar A. Sultan, MD — The Physician Who Built a Bridge
+              </h2>
+
+              <p className="text-gray-500 leading-relaxed mb-4">
+                Sultan GHC was founded by Dr. Nasar A. Sultan, an American physician who spent years
+                witnessing what the U.S. healthcare system does to patients who fall outside its
+                safety net — the uninsured facing six-figure surgical bills, the underinsured rationing
+                medication, the insured waiting months for procedures they need urgently.
+              </p>
+              <p className="text-gray-500 leading-relaxed mb-4">
+                Dr. Sultan also had a broader perspective. Through years of research and direct engagement
+                with internationally accredited hospitals in India and Türkiye, he recognized that
+                the quality gap most Americans assume exists between U.S. and international care is, in
+                many specialties, a myth. The hospitals he identified are staffed by surgeons
+                fellowship-trained in the United States, the United Kingdom, and Germany — operating
+                in facilities holding Joint Commission International (JCI) accreditation, the same
+                gold standard applied to leading U.S. hospitals.
+              </p>
+              <p className="text-gray-500 leading-relaxed mb-4">
+                The gap that does exist is in price. A cardiac bypass that costs $80,000–$150,000 in
+                the United States costs $6,000–$12,000 at a JCI-accredited hospital in India — with
+                the same surgical outcomes, the same implant brands, and a dedicated case manager
+                handling every detail of the patient journey. Dr. Sultan built Sultan GHC to close
+                that gap for American patients.
+              </p>
+              <p className="text-gray-500 leading-relaxed mb-6">
+                Since founding Sultan GHC in 2020, Dr. Sultan has established relationships with
+                leading hospitals across India and Türkiye, built a team of experienced patient care
+                coordinators, and developed a systematic approach to matching each patient with
+                the right specialist for their specific condition — not just the nearest available bed.
+                His philosophy is simple: every patient deserves the same standard of care, regardless
+                of their insurance status or financial situation.
+              </p>
+
+              <div className="grid sm:grid-cols-2 gap-4 mb-6">
+                {[
+                  { label: 'Medical qualification', value: 'Doctor of Medicine (MD)' },
+                  { label: 'Role', value: 'Founder & Medical Director' },
+                  { label: 'Company founded', value: '2020' },
+                  { label: 'Based in', value: 'Pennsylvania, United States' },
+                ].map(({ label, value }) => (
+                  <div key={label} className="bg-white rounded-xl p-4 border border-gray-200">
+                    <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">{label}</p>
+                    <p className="text-sm font-semibold text-gray-900">{value}</p>
+                  </div>
+                ))}
+              </div>
+
+              <Link
+                href="/our-team"
+                className="inline-flex items-center gap-2 text-primary text-sm font-semibold hover:underline"
+              >
+                View Dr. Sultan's full profile and our clinical team →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ── Mission & Vision ── */}
       <section className="bg-[#F5F7FA] border-y border-gray-100">
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-20">
@@ -338,6 +482,77 @@ export default function AboutPage() {
           >
             View our full International Patient Services →
           </Link>
+        </div>
+      </section>
+
+      {/* ── Accreditation Standards ── */}
+      <section className="bg-[#F5F7FA] border-y border-gray-100">
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-20">
+          <div className="flex flex-col lg:flex-row gap-14 items-start">
+            <div className="flex-1">
+              <span className="inline-block text-[11px] font-semibold text-primary uppercase tracking-widest bg-primary/10 px-3 py-1.5 rounded-full mb-4">
+                Hospital Standards
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-semibold text-gray-900 mb-5 leading-snug">
+                We Only Work With JCI-Accredited Hospitals — And Here Is What That Means for You
+              </h2>
+              <p className="text-gray-500 leading-relaxed mb-4">
+                Joint Commission International (JCI) is the world's leading healthcare accreditation
+                body — the same organization that accredits hundreds of top hospitals in the United States.
+                JCI accreditation requires hospitals to meet over 1,200 measurable standards across
+                patient safety, infection control, medication management, clinical outcomes, and staff
+                qualifications. It is renewed every three years through on-site inspection.
+              </p>
+              <p className="text-gray-500 leading-relaxed mb-4">
+                Every hospital Sultan GHC recommends holds active JCI accreditation or the equivalent
+                national standard (NABH in India, Ministry of Health accreditation in Türkiye).
+                We do not recommend hospitals based on commercial relationships alone — a hospital's
+                accreditation status and patient outcome data are the first things we verify.
+              </p>
+              <p className="text-gray-500 leading-relaxed mb-6">
+                You can independently verify any hospital's JCI accreditation status through the
+                JCI's public Gold Seal directory at any time. We encourage you to do so.
+              </p>
+              <a
+                href="https://www.jointcommissioninternational.org/who-we-are/jci-accredited-organizations/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-primary text-sm font-semibold hover:underline"
+              >
+                Verify JCI accreditation at JCI.org
+                <ExternalLink size={13} />
+              </a>
+            </div>
+
+            <div className="flex-shrink-0 w-full lg:w-80">
+              <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                    <Award size={18} className="text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-xs text-gray-400 uppercase tracking-wider">Minimum Standard</p>
+                    <p className="text-sm font-bold text-gray-900">JCI Accreditation</p>
+                  </div>
+                </div>
+                <div className="space-y-3">
+                  {[
+                    '1,200+ measurable patient safety standards',
+                    'On-site inspection every 3 years',
+                    'Same accreditation body as leading U.S. hospitals',
+                    'Covers infection control, clinical outcomes & staff credentials',
+                    'Publicly verifiable via JCI Gold Seal directory',
+                    'All Sultan GHC partner hospitals verified active',
+                  ].map((item) => (
+                    <div key={item} className="flex items-start gap-2.5">
+                      <CheckCircle2 size={13} className="text-primary shrink-0 mt-0.5" />
+                      <span className="text-sm text-gray-600">{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -468,6 +683,105 @@ export default function AboutPage() {
                 className="inline-flex items-center gap-2 border border-gray-200 bg-white text-gray-600 text-sm font-medium px-6 py-3 rounded-full hover:border-primary hover:text-primary transition-all"
               >
                 Why Choose Us
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Transparency & Compensation Disclosure ── */}
+      <section className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-20">
+        <div className="max-w-3xl">
+          <span className="inline-block text-[11px] font-semibold text-primary uppercase tracking-widest bg-primary/10 px-3 py-1.5 rounded-full mb-4">
+            Transparency
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-semibold text-gray-900 mb-6 leading-snug">
+            How Sultan GHC Is Compensated — and Why It Does Not Affect Our Advice
+          </h2>
+
+          <div className="bg-blue-50 border border-blue-100 rounded-2xl p-6 mb-8">
+            <div className="flex items-start gap-3">
+              <Shield size={18} className="text-primary shrink-0 mt-0.5" />
+              <div>
+                <p className="text-sm font-semibold text-gray-900 mb-2">Financial Disclosure</p>
+                <p className="text-sm text-gray-600 leading-relaxed">
+                  Sultan GHC receives a facilitation fee from its hospital partners upon confirmation
+                  of a patient's treatment. This fee is paid by the hospital — not by the patient —
+                  and is included within the cost estimate we provide. It does not increase your
+                  out-of-pocket costs and does not create an obligation for you to proceed.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <p className="text-gray-500 leading-relaxed mb-4">
+            Medical tourism facilitators in the United States are not regulated as fiduciaries,
+            and many operate without disclosing their commercial relationships with hospitals.
+            We believe you have the right to know exactly how we are compensated before you
+            share your medical records or make any decisions.
+          </p>
+          <p className="text-gray-500 leading-relaxed mb-4">
+            Our hospital recommendations are based on a hospital's accreditation status, its track
+            record with the specific procedure you need, the qualifications and experience of the
+            treating specialist, and the quality of its international patient services — not on
+            which hospital offers the highest referral fee. We actively work with multiple partner
+            hospitals across India and Türkiye and will recommend the one best suited to your case.
+          </p>
+          <p className="text-gray-500 leading-relaxed">
+            There is no charge for your initial case evaluation, the second medical opinion we
+            facilitate, or the cost estimate we prepare. If you decide not to proceed, we do not
+            charge you anything, and there is no commitment required at any stage.
+          </p>
+        </div>
+      </section>
+
+      {/* ── FAQ ── */}
+      <section className="bg-[#F5F7FA] border-y border-gray-100">
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-20">
+          <div className="max-w-3xl mx-auto">
+            <span className="inline-block text-[11px] font-semibold text-primary uppercase tracking-widest bg-primary/10 px-3 py-1.5 rounded-full mb-4">
+              Common Questions
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-semibold text-gray-900 mb-10 leading-snug">
+              Questions About Sultan GHC
+            </h2>
+
+            <div className="space-y-5">
+              {[
+                {
+                  q: 'Is Sultan GHC a hospital or a healthcare provider?',
+                  a: 'No. Sultan GHC is a healthcare facilitation and concierge company. We are not a hospital, clinic, or medical provider. We do not diagnose, treat, or provide medical care. We coordinate and manage your medical journey — from evaluating your case and identifying the right specialist to arranging travel, accommodation, and post-treatment follow-up. All medical decisions are made by the licensed physicians at our partner hospitals.',
+                },
+                {
+                  q: 'Is Sultan GHC based in the United States?',
+                  a: 'Yes. Sultan GHC is a United States-based company. We operate from Pennsylvania and are reachable by U.S. phone number (+1-610-787-0713), WhatsApp, and email. Dr. Nasar A. Sultan, our Founder and Medical Director, is U.S.-based, which means you have a U.S. point of contact throughout your entire journey.',
+                },
+                {
+                  q: 'How does Sultan GHC select which hospitals to recommend?',
+                  a: 'Our hospital partners are selected based on three non-negotiable criteria: active JCI accreditation (or equivalent national standard), a documented track record with international patients, and demonstrated competency in the specific treatment category the patient needs. We do not recommend hospitals solely based on commercial arrangements. You can verify any hospital\'s JCI accreditation independently via the JCI Gold Seal directory at jointcommissioninternational.org.',
+                },
+                {
+                  q: 'What does it cost to work with Sultan GHC?',
+                  a: 'There is no fee for your initial consultation, the medical case evaluation, or the cost estimate we prepare. Sultan GHC receives a facilitation fee from partner hospitals upon confirmed treatment — this is factored into the quote we share with you and does not increase your costs. You are under no obligation to proceed at any stage.',
+                },
+                {
+                  q: 'What happens if something goes wrong during my treatment abroad?',
+                  a: 'Your dedicated Case Manager remains available throughout your treatment — before, during, and after the procedure. Our partner hospitals have established protocols for medical complications, and Sultan GHC coordinates any necessary escalation. Post-treatment, we facilitate follow-up care coordination with physicians near your home in the United States. We do not abandon patients after treatment; ongoing support is a core part of what we provide.',
+                },
+              ].map(({ q, a }) => (
+                <div key={q} className="bg-white rounded-2xl border border-gray-200 p-6">
+                  <p className="text-base font-semibold text-gray-900 mb-3">{q}</p>
+                  <p className="text-sm text-gray-500 leading-relaxed">{a}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-8 text-center">
+              <Link
+                href="/faq"
+                className="inline-flex items-center gap-2 text-primary text-sm font-semibold hover:underline"
+              >
+                View all frequently asked questions →
               </Link>
             </div>
           </div>
