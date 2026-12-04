@@ -8,28 +8,21 @@ import {
 // ─── Metadata ────────────────────────────────────────────────────────────────
 
 export const metadata = {
-  title: 'Türkiye Medical Visa Guide for US Patients | Visa-Free Entry & Residence Permit 2026 | Sultan GHC',
+  title: 'Türkiye Medical Travel for Americans — No Visa Needed 2026 | Sultan GHC',
   description:
-    'U.S. citizens do not need a visa to enter Türkiye for medical treatment under 90 days (effective January 19, 2024). Complete guide to Türkiye entry rules, stay limits, and the Medical Treatment Residence Permit for extended treatment.',
-  keywords: [
-    'Türkiye visa US citizens 2024 2025',
-    'Türkiye visa-free entry Americans',
-    'Türkiye medical treatment no visa',
-    'Türkiye 90 days visa-free',
-    'Türkiye medical tourism entry requirements',
-    'Türkiye residence permit medical treatment',
-    'Türkiye evisa medical patients US',
-    'HealthTurkiye international patients',
-    'Türkiye medical visa extension',
-    'Istanbul hospital visa requirements',
-  ],
+    'Americans enter Türkiye visa-free for medical treatment (up to 90 days). Official entry rules, residence permit for longer stays, and what to bring — complete 2026 guide for U.S. patients.',
   openGraph: {
-    title: 'Türkiye Entry Guide for Medical Patients from the U.S. | Sultan GHC',
+    title: 'Americans Enter Türkiye Visa-Free for Medical Treatment — 2026 Guide',
     description:
-      'US citizens are visa-free in Türkiye for up to 90 days (since January 19, 2024). Complete guide: entry rules, stay limits, and the Medical Treatment Residence Permit for longer stays.',
+      'No visa required for U.S. citizens (up to 90 days). Entry rules, Medical Treatment Residence Permit for extended stays, and step-by-step guide for American patients traveling for healthcare.',
     url: 'https://www.sultanghc.com/visa-guide/turkey',
     siteName: 'Sultan Global Health Care',
     type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Türkiye Medical Travel for Americans — No Visa Needed 2026',
+    description: 'Americans enter Türkiye visa-free for medical treatment (up to 90 days). Entry rules, residence permit & full guide.',
   },
   alternates: { canonical: 'https://www.sultanghc.com/visa-guide/turkey' },
 }

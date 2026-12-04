@@ -8,30 +8,21 @@ import {
 // ─── Metadata ────────────────────────────────────────────────────────────────
 
 export const metadata = {
-  title: 'India Medical Visa Guide for US Patients | e-Medical Visa Requirements 2026 | Sultan GHC',
+  title: 'India Medical e-Visa for Americans — 2026 Guide | Sultan GHC',
   description:
-    'Complete India Medical e-Visa guide for American patients. Official requirements, fees, processing time, document checklist, attendant visa (MED-X) rules, and step-by-step application process for treatment in India.',
-  keywords: [
-    'India medical visa US citizens',
-    'India e-Medical visa requirements',
-    'medical visa India American patients',
-    'India medical visa documents',
-    'NABH hospital invitation letter India',
-    'India medical attendant visa MED-X',
-    'indianvisaonline.gov.in medical visa',
-    'India medical tourism visa process',
-    'India medical visa fee',
-    'FRRO registration India',
-    'medical visa India 60 days triple entry',
-    'India medical visa extension FRRO',
-  ],
+    'Apply for India\'s Medical e-Visa from the U.S. in 3–5 days. Official fees ($84–100), document checklist, attendant visa (MED-X) rules, FRRO extension process, and step-by-step application guide.',
   openGraph: {
-    title: 'India Medical e-Visa — Complete Guide for American Patients | Sultan GHC',
+    title: 'India Medical e-Visa for Americans — 2026 Step-by-Step Guide',
     description:
-      'Everything US patients need to know about India Medical e-Visa: official fees, processing time, document checklist, attendant visa rules, and FRRO extension process.',
+      'Official fees ($84–100), document checklist, 3–5 day processing, attendant visa (MED-X) rules, and FRRO extension guide — everything U.S. patients need to get their India Medical Visa approved.',
     url: 'https://www.sultanghc.com/visa-guide/india',
     siteName: 'Sultan Global Health Care',
     type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'India Medical e-Visa for Americans — 2026 Guide',
+    description: 'Official fees, checklist, 3–5 day processing & attendant visa rules. Everything U.S. patients need to get approved.',
   },
   alternates: { canonical: 'https://www.sultanghc.com/visa-guide/india' },
 }

@@ -31,7 +31,7 @@ export default function sitemap() {
     // ── 1. CORE PAGES ─────────────────────────────────────────────────────────
     page('/',                               '2026-08-14', 1.00, 'weekly'),
     page('/treatments',                     '2026-08-22', 0.90, 'weekly'),
-    page('/enquiry',                        '2026-09-11', 0.95),
+    page('/enquiry',                        '2026-12-04', 0.90),
     page('/contact',                        '2026-08-14', 0.90),
     page('/how-it-works',                   '2026-08-20', 0.85),
     page('/why-sultan-ghc',                 '2026-08-14', 0.85),
@@ -71,8 +71,8 @@ export default function sitemap() {
     page('/destinations/turkey/tourist-attractions','2026-09-10', 0.75),
     page('/cost-savings/india',                     '2026-08-14', 0.80),
     page('/cost-savings/turkey',                    '2026-08-14', 0.80),
-    page('/visa-guide/india',                       '2026-10-05', 0.75),
-    page('/visa-guide/turkey',                      '2026-08-14', 0.75),
+    page('/visa-guide/india',                       '2026-12-04', 0.75),
+    page('/visa-guide/turkey',                      '2026-12-04', 0.75),
 
     // ── 4. LEGAL PAGES ────────────────────────────────────────────────────────
     page('/privacy-policy', '2026-08-14', 0.30, 'yearly'),

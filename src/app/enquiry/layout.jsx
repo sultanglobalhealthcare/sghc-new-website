@@ -11,18 +11,6 @@ export const metadata = {
   title: 'Request Your Free First Medical Opinion | Contact Sultan GHC',
   description:
     'Submit your medical enquiry to Sultan GHC and receive a free expert opinion, specialist recommendations, and a transparent treatment cost estimate within 24–48 hours. No obligation. Call +1-610-787-0713 or enquire online.',
-  keywords: [
-    'free first medical opinion USA',
-    'medical tourism enquiry',
-    'contact Sultan GHC',
-    'submit medical records',
-    'get treatment cost estimate India Türkiye',
-    'book medical consultation abroad',
-    'free first consultation medical tourism',
-    'medical tourism patient form',
-    'Sultan GHC enquiry',
-    'international patient inquiry',
-  ],
   openGraph: {
     title: 'Request Your Free First Medical Opinion | Sultan GHC',
     description:

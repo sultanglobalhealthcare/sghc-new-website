@@ -33,18 +33,6 @@ export const metadata = {
   title: 'Our Medical Team | Specialist Doctors, Physiotherapists & Wellness Experts',
   description:
     'Meet the specialist doctors, physiotherapists, nutritionists, and wellness experts within the Sultan GHC clinical network across India and Türkiye. JCI-accredited specialists with decades of international patient experience.',
-  keywords: [
-    'Sultan GHC doctors',
-    'specialist doctors India Türkiye',
-    'JCI accredited specialists',
-    'cardiologist India',
-    'orthopedic surgeon Türkiye',
-    'oncologist India',
-    'physiotherapist medical tourism',
-    'international patient doctors',
-    'medical team Sultan GHC',
-    'best doctors India for Americans',
-  ],
   openGraph: {
     title: 'Our Medical Team | Sultan GHC — Specialist Doctors in India & Türkiye',
     description:

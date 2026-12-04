@@ -4,23 +4,6 @@ export const metadata = {
   title: 'Frequently Asked Questions | Medical Tourism | Sultan GHC',
   description:
     'Answers to the most common questions American patients ask about medical tourism, Sultan GHC, treatment costs, JCI-accredited hospitals in India and Türkiye, visa requirements, the treatment process, and post-treatment follow-up.',
-  keywords: [
-    'medical tourism FAQ',
-    'Sultan GHC frequently asked questions',
-    'medical tourism USA questions',
-    'JCI accredited hospitals India Türkiye',
-    'medical tourism cost savings USA',
-    'is medical tourism safe',
-    'treatment abroad American patients',
-    'medical tourism India FAQ',
-    'medical tourism Türkiye FAQ',
-    'healthcare abroad visa requirements',
-    'how to get treatment abroad USA',
-    'international patient services questions',
-    'medical facilitator FAQ USA',
-    'Sultan GHC how it works',
-    'AEO FAQ medical tourism',
-  ],
   openGraph: {
     title: 'Frequently Asked Questions | Sultan GHC Medical Tourism',
     description:
