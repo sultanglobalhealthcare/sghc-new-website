@@ -33,16 +33,6 @@ export const metadata = {
   title: 'How It Works | Sultan GHC — Your Step-by-Step Medical Tourism Journey',
   description:
     'Learn exactly how Sultan GHC guides U.S. patients through every stage of medical tourism — from your first enquiry to post-treatment follow-up. World-class hospitals in India and Türkiye, managed end-to-end.',
-  keywords: [
-    'how medical tourism works',
-    'medical tourism process',
-    'medical travel from USA to India',
-    'medical travel from USA to Türkiye',
-    'healthcare abroad for Americans',
-    'medical tourism step by step',
-    'Sultan GHC patient journey',
-    'international patient services',
-  ],
   openGraph: {
     title: 'How It Works | Sultan GHC — Your Medical Tourism Journey',
     description:
@@ -301,8 +291,6 @@ function StepSection({ step, index }) {
   const isEven = index % 2 === 1
 
   return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
     <section
       id={step.number}
       aria-labelledby={`step-heading-${step.number}`}
@@ -383,7 +371,6 @@ function StepSection({ step, index }) {
         </div>
       </div>
     </section>
-    </>
   )
 }
 
@@ -393,6 +380,10 @@ export default function HowItWorksPage() {
   return (
     <>
       {/* JSON-LD */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
