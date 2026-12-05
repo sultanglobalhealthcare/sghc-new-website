@@ -57,13 +57,6 @@ const NETWORK_TURKEY = {
   ],
 }
 
-const PATIENTS_ITEMS = [
-  { name: 'U.S. Patients',      href: '/patients/usa' },
-  { name: 'Africa Hub',         href: '/patients/africa' },
-  { name: 'Nigerian Patients',  href: '/patients/africa/nigeria' },
-  { name: 'Kenyan Patients',    href: '/patients/africa/kenya' },
-]
-
 const NAV_ITEMS = [
   { label: 'Home', href: '/' },
   {
@@ -74,7 +67,7 @@ const NAV_ITEMS = [
   { label: 'Our Team', href: '/our-team' },
   {
     label: 'Patients',
-    items: PATIENTS_ITEMS,
+    megaPatients: true,
   },
   {
     label: 'Our Network',
@@ -214,7 +207,7 @@ const Navbar = () => {
           {/* ── Desktop Navigation ── */}
           <nav className="hidden xl:flex items-center gap-0.5" aria-label="Main navigation">
             {NAV_ITEMS.map((item) => {
-              const hasDropdown = item.items || item.megaNetwork
+              const hasDropdown = item.items || item.megaNetwork || item.megaPatients
               if (!hasDropdown) {
                 // Plain link
                 return (
@@ -355,6 +348,81 @@ const Navbar = () => {
                     </div>
                   )}
 
+                  {/* ── Patients Mega Menu ── */}
+                  {item.megaPatients && (
+                    <div
+                      role="menu"
+                      className={`absolute top-full left-1/2 -translate-x-1/2 w-[480px] pt-3 z-50 transition-all duration-150 ${
+                        activeMenu === item.label ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto'
+                      }`}
+                      onMouseEnter={cancelClose}
+                      onMouseLeave={scheduleClose}
+                    >
+                    <div className="bg-white rounded-2xl shadow-2xl border border-gray-100 p-6">
+                      <p className="text-[11px] font-semibold text-primary uppercase tracking-widest mb-4 pb-3 border-b border-gray-100">
+                        Who We Serve
+                      </p>
+                      <div className="grid grid-cols-2 gap-6">
+
+                        {/* U.S. Patients column */}
+                        <div>
+                          <p className="text-sm font-semibold text-gray-900 mb-1 flex items-center gap-1.5">
+                            🇺🇸 U.S. Patients
+                          </p>
+                          <p className="text-[12px] text-gray-400 mb-3 leading-snug">
+                            Helping Americans access world-class care at 60–80% less than U.S. prices.
+                          </p>
+                          <Link
+                            href="/patients/usa"
+                            role="menuitem"
+                            onClick={() => setActiveMenu(null)}
+                            className="block text-[13px] text-gray-600 hover:text-primary px-2 py-1.5 rounded-lg hover:bg-blue-50 transition-colors"
+                          >
+                            U.S. Patient Guide
+                          </Link>
+                        </div>
+
+                        {/* Africa column */}
+                        <div>
+                          <p className="text-sm font-semibold text-gray-900 mb-1 flex items-center gap-1.5">
+                            🌍 Africa
+                          </p>
+                          <p className="text-[12px] text-gray-400 mb-3 leading-snug">
+                            Connecting African patients with JCI-accredited hospitals in India and Türkiye.
+                          </p>
+                          <div className="space-y-0.5">
+                            {[
+                              { name: 'Africa Hub (Overview)', href: '/patients/africa' },
+                              { name: 'Nigerian Patients',     href: '/patients/africa/nigeria' },
+                              { name: 'Kenyan Patients',       href: '/patients/africa/kenya' },
+                            ].map((l) => (
+                              <Link
+                                key={l.href}
+                                href={l.href}
+                                role="menuitem"
+                                onClick={() => setActiveMenu(null)}
+                                className="block text-[13px] text-gray-600 hover:text-primary px-2 py-1.5 rounded-lg hover:bg-blue-50 transition-colors"
+                              >
+                                {l.name}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+
+                      </div>
+                      <div className="mt-4 pt-4 border-t border-gray-100">
+                        <Link
+                          href="/enquiry"
+                          onClick={() => setActiveMenu(null)}
+                          className="text-[13px] font-semibold text-primary hover:underline"
+                        >
+                          Request a Free Consultation →
+                        </Link>
+                      </div>
+                    </div>
+                    </div>
+                  )}
+
                   {/* ── Simple Dropdown (Why Sultan GHC) ── */}
                   {item.items && !item.mega && (
                     <div
@@ -441,7 +509,7 @@ const Navbar = () => {
         {/* Drawer nav links */}
         <nav className="flex-1 overflow-y-auto px-3 py-3" aria-label="Mobile navigation links">
           {NAV_ITEMS.map((item) => {
-            const hasDropdown = item.items || item.megaNetwork
+            const hasDropdown = item.items || item.megaNetwork || item.megaPatients
 
             if (!hasDropdown) {
               return (
@@ -456,13 +524,20 @@ const Navbar = () => {
               )
             }
 
-            // Flatten Our Network into a single list for mobile
+            // Flatten into mobile list — grouped for Patients
             const mobileLinks = item.megaNetwork
               ? [
                   { name: 'India — Hospitals', href: '/hospitals/india' },
                   { name: 'Destination Guide — India', href: '/destinations/india' },
                   { name: 'Türkiye — Hospitals', href: '/hospitals/turkey' },
                   { name: 'Destination Guide — Türkiye', href: '/destinations/turkey' },
+                ]
+              : item.megaPatients
+              ? [
+                  { name: '🇺🇸 U.S. Patient Guide',    href: '/patients/usa' },
+                  { name: '🌍 Africa Hub (Overview)',   href: '/patients/africa' },
+                  { name: '    Nigeria',                href: '/patients/africa/nigeria' },
+                  { name: '    Kenya',                  href: '/patients/africa/kenya' },
                 ]
               : item.items
 
