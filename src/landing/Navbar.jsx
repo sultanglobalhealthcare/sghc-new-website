@@ -57,6 +57,13 @@ const NETWORK_TURKEY = {
   ],
 }
 
+const PATIENTS_ITEMS = [
+  { name: 'U.S. Patients',      href: '/patients/usa' },
+  { name: 'Africa Hub',         href: '/patients/africa' },
+  { name: 'Nigerian Patients',  href: '/patients/africa/nigeria' },
+  { name: 'Kenyan Patients',    href: '/patients/africa/kenya' },
+]
+
 const NAV_ITEMS = [
   { label: 'Home', href: '/' },
   {
@@ -65,6 +72,10 @@ const NAV_ITEMS = [
     items: TREATMENTS,
   },
   { label: 'Our Team', href: '/our-team' },
+  {
+    label: 'Patients',
+    items: PATIENTS_ITEMS,
+  },
   {
     label: 'Our Network',
     megaNetwork: true,
@@ -79,7 +90,7 @@ const NAV_ITEMS = [
       { name: 'Why Choose Sultan GHC',          href: '/why-sultan-ghc' },
       { name: 'International Patient Services', href: '/international-patient-services' },
       // { name: 'Patient Success Stories',     href: '/patient-success-stories' },  // PLANNED — hidden until content is ready
-      // { name: 'Testimonials',                href: '/testimonials' },              // PLANNED — hidden until content is ready
+      { name: 'Testimonials',                   href: '/testimonials' },
       { name: 'Frequently Asked Questions',     href: '/faq' },
     ],
   },

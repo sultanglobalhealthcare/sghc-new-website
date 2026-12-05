@@ -76,7 +76,13 @@ export default function sitemap() {
 
     page('/testimonials', '2026-12-04', 0.80, 'monthly'),
 
-    // ── 4. LEGAL PAGES ────────────────────────────────────────────────────────
+    // ── 4. PATIENT PAGES ─────────────────────────────────────────────────────
+    page('/patients/usa',           '2026-12-05', 0.85, 'monthly'),
+    page('/patients/africa',        '2026-12-05', 0.80, 'monthly'),
+    page('/patients/africa/nigeria','2026-12-05', 0.80, 'monthly'),
+    page('/patients/africa/kenya',  '2026-12-05', 0.80, 'monthly'),
+
+    // ── 5. LEGAL PAGES ────────────────────────────────────────────────────────
     page('/privacy-policy', '2026-08-14', 0.30, 'yearly'),
     page('/terms',          '2026-08-14', 0.30, 'yearly'),
     page('/cookie-policy',  '2026-08-04', 0.30, 'yearly'),
